@@ -8,6 +8,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, OneHotEncoder, FunctionTransformer
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
+import matplotlib.pyplot as plt
+from sklearn.metrics import (
+    accuracy_score, precision_score, recall_score,
+    f1_score, roc_auc_score, confusion_matrix
+)
 
 RANDOM_STATE = 42
 
@@ -64,3 +69,45 @@ def make_preprocessor():
             sparse_output=False
         ), CAT_COLS)
     ])
+
+# function to evaluate and display the model metrics
+def evaluate_model(y_true, y_pred, y_proba, model_name):
+    results = {
+        'Model': model_name,
+        'Accuracy': round(accuracy_score(y_true, y_pred), 4),
+        'Precision (Buy)': round(precision_score(y_true, y_pred, zero_division=0), 4),
+        'Recall (Buy)': round(recall_score(y_true, y_pred, zero_division=0), 4),
+        'F1 (Buy)': round(f1_score(y_true, y_pred, zero_division=0), 4),
+        'ROC-AUC': round(roc_auc_score(y_true, y_proba), 4)
+    }
+    print(f"\n{model_name}:")
+    for k, v in results.items():
+        if k != 'Model':
+            print(f"  {k}: {v}")
+    return results
+
+
+# function to plot the confusion matrix
+def plot_confusion_matrix(cm, names, title='Confusion Matrix', cmap=plt.cm.Blues, save_path=None):
+    plt.figure(figsize=(5, 4))
+    plt.imshow(cm, interpolation='nearest', cmap=cmap)
+    plt.title(title)
+    plt.colorbar(fraction=0.05)
+    tick_marks = np.arange(len(names))
+    plt.xticks(tick_marks, names, rotation=45)
+    plt.yticks(tick_marks, names)
+
+    thresh = cm.max() / 2.0
+    for i in range(cm.shape[0]):
+        for j in range(cm.shape[1]):
+            val = cm[i, j]
+            text = f"{val:.2f}" if isinstance(val, (float, np.floating)) else f"{val:d}"
+            plt.text(j, i, text, ha="center", va="center",
+                     color="white" if val > thresh else "black")
+
+    plt.tight_layout()
+    plt.ylabel('True label')
+    plt.xlabel('Predicted label')
+    if save_path:
+        plt.savefig(save_path, dpi=300, bbox_inches='tight')
+    plt.show()
