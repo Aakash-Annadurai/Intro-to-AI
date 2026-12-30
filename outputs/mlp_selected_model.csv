@@ -1,0 +1,2 @@
+Model,Accuracy,Precision (Buy),Recall (Buy),F1 (Buy),ROC-AUC,Best Epoch,Epochs Trained
+Baseline,0.8474,0.5072,0.8131,0.6247,0.9159,35,40
