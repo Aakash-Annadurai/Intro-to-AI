@@ -1,0 +1,6 @@
+Model,Accuracy,Precision (Buy),Recall (Buy),F1 (Buy),ROC-AUC
+Random Baseline,0.736,0.1565,0.1565,0.1565,0.5
+Majority Baseline,0.8435,0.0,0.0,0.0,0.5
+RF_Tuned,0.8955,0.6487,0.7251,0.6848,0.9247
+SVM_Tuned,0.8812,0.5898,0.7906,0.6756,0.9225
+MLP_Tuned,0.8574,0.5272,0.8613,0.6541,0.9291
