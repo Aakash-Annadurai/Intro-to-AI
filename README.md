@@ -21,5 +21,5 @@ We focus on two tasks:
 - `outputs/` – Saved figures, trained models, test predictions, and CSV result tables.
 
 ## Running the Notebooks
-Main packages used: `numpy`, `pandas`, `matplotlib`, `seaborn`, `scikit-learn`, `tensorflow`, and `joblib`.  
-Pleae run the notebooks in numerical order (`01` to `05`) from the repository root directory.
+Packages used: `numpy`, `pandas`, `matplotlib`, `seaborn`, `scikit-learn`, `tensorflow`, and `joblib`.  
+Please run the notebooks in numerical order (`01` to `05`) from the repository root directory.
