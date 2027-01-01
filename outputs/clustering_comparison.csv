@@ -1,0 +1,3 @@
+Model,Clusters,Silhouette Score
+K-Means,3,0.3633631775955122
+GMM,7,0.2641797836100589
