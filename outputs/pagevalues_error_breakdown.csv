@@ -1,0 +1,7 @@
+Model,Subset,Sessions,TP,FN,FP,TN
+RF_Tuned,PageValues == 0,1898,4,68,10,1816
+RF_Tuned,PageValues > 0,543,273,37,140,93
+SVM_Tuned,PageValues == 0,1898,0,72,0,1826
+SVM_Tuned,PageValues > 0,543,302,8,210,23
+MLP_Tuned,PageValues == 0,1898,26,46,101,1725
+MLP_Tuned,PageValues > 0,543,303,7,194,39
