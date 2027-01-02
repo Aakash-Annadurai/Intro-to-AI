@@ -30,6 +30,7 @@ BEHAVIOURAL_COLS = SKEWED_COLS + RATE_COLS
 
 
 def load_clean_data(folder="data", filename="online_shoppers_intention.csv"):
+    """Loads the UCI Online shoppers dataset (Sakar et al., 2019) and performs basic cleaning of exact duplicate rows"""
     filepath = os.path.join(folder, filename)
     df = pd.read_csv(filepath)
 
@@ -44,6 +45,7 @@ def load_clean_data(folder="data", filename="online_shoppers_intention.csv"):
 
 
 def split_data(df):
+    """Performs stratified 80/20 train-test split using the shared random state"""
     X = df.drop(columns=['Revenue'])
     y = df['Revenue']
     # Stratified 80/20 split to preserve class ratio across train and test
@@ -53,6 +55,7 @@ def split_data(df):
 
 
 def make_preprocessor():
+    """Builds a scikit-learn ColumnTransformer for scaling and encoding (Pedregosa et al.,2011)."""
     # Log-transform right-skewed columns before scaling, and group rare categories (<20 rows)
     skew_pipe = Pipeline([
         ('log1p', FunctionTransformer(np.log1p)),
@@ -72,6 +75,7 @@ def make_preprocessor():
 
 # function to evaluate and display the model metrics
 def evaluate_model(y_true, y_pred, y_proba, model_name):
+    """Evaluates and prints Accuracy, Precision, Recall, Buyer-F1 and ROC-AUC"""
     results = {
         'Model': model_name,
         'Accuracy': round(accuracy_score(y_true, y_pred), 4),
@@ -89,6 +93,7 @@ def evaluate_model(y_true, y_pred, y_proba, model_name):
 
 # function to plot the confusion matrix
 def plot_confusion_matrix(cm, names, title='Confusion Matrix', cmap=plt.cm.Blues, save_path=None):
+    """Plots and optionally saves a labelled confusion matrix (adapted from INM701 lab material, Howe, 2026)"""
     plt.figure(figsize=(5, 4))
     plt.imshow(cm, interpolation='nearest', cmap=cmap)
     plt.title(title)
