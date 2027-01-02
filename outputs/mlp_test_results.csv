@@ -1,2 +1,2 @@
 Model,Accuracy,Precision (Buy),Recall (Buy),F1 (Buy),ROC-AUC
-MLP Tuned,0.8574,0.5272,0.8613,0.6541,0.9291
+MLP (class-weighted),0.8574,0.5272,0.8613,0.6541,0.9291
